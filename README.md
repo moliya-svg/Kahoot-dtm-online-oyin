@@ -10,3 +10,10 @@ Kahoot услубидаги икки гуруҳли интерактив ўйи�
 Муаллиф: Илҳомов Баҳодир
 
 IMV MEH XAQ (mehnatga haq to‘lash, 40 savol): https://is.gd/imv_meh_xaq
+
+## Ўқитувчи (доска) ҳаволалари
+
+- IMV MEH XAQ: https://is.gd/imv_meh_xaq#ustoz
+- ДТМ Инвентар: https://is.gd/dtm_inventar#ustoz
+
+Тингловчилар ҳаволани `#ustoz`сиз очади.
