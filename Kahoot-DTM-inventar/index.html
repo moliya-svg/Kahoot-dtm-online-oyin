@@ -58,6 +58,22 @@ input,select{font:inherit}
 .am-role{font-size:17px;color:#4b4794;font-weight:600;margin-top:6px;line-height:1.45}
 .am-close{position:absolute;top:10px;right:14px;background:none;font-size:30px;color:#9a96c8;padding:4px 8px;box-shadow:none}
 .am-close:hover{color:#1f1a45}
+#rankModal{position:fixed;inset:0;background:rgba(10,8,30,.82);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.rk-card{background:var(--bg2);border-radius:22px;padding:22px 24px;max-width:1100px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:amIn .25s ease;display:flex;flex-direction:column;gap:14px}
+.rk-card h2{margin:0;text-align:center;font-size:clamp(22px,2.6vw,34px)}
+.rk-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rk-col{background:var(--card);border-radius:16px;padding:12px 16px;border-top:8px solid var(--gc);min-width:0}
+.rk-col h3{margin:0 0 8px;font-size:clamp(17px,1.8vw,24px);display:flex;justify-content:space-between;gap:8px}
+.rk-col h3 b{color:var(--gc)}
+.rk-col ol{margin:0;padding:0;list-style:none;max-height:38vh;overflow:auto;font-size:clamp(15px,1.5vw,21px);font-weight:700}
+.rk-col li{display:flex;align-items:center;gap:10px;padding:5px 6px;border-radius:8px}
+.rk-col li:nth-child(odd){background:rgba(255,255,255,.05)}
+.rk-col li .m{flex:none;width:34px;text-align:center}
+.rk-col li .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-col li .d{color:var(--muted);font-size:.85em;flex:none}
+.rk-col li .sc{flex:none;min-width:64px;text-align:right}
+.rk-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:900px){.rk-grid{grid-template-columns:1fr}}
 .link{background:none;color:var(--muted);text-decoration:underline;font-size:14px;padding:6px;box-shadow:none}
 
 /* ---------- host ---------- */
@@ -184,7 +200,7 @@ input,select{font:inherit}
       <input type="range" id="volBtn" class="vol" min="0" max="100" step="5" title="Мусиқа баландлиги">
       <button class="btn ghost" id="fsBtn">⛶ Тўлиқ экран</button>
       <button class="btn ghost" id="newCodesBtn">↻ Янги кодлар</button>
-      <button class="btn ghost" id="toStudent">Ўқувчи саҳифаси</button>
+      <button class="btn ghost" id="toStudent">Тингловчи саҳифаси</button>
     </div>
   </div>
   <div class="lobby">
@@ -192,7 +208,7 @@ input,select{font:inherit}
       <h3>1. Ҳаволани очинг</h3>
       <div class="qr" id="qr"></div>
       <div class="url" id="joinUrl"></div>
-      <div class="warn hide" id="fileWarn">Бу файл компьютерингизда очилган. Ўқувчилар телефонда очиши учун уни интернетга жойланг ва ўша ҳаволадан фойдаланинг (ўйин кодлари барибир ишлайди).</div>
+      <div class="warn hide" id="fileWarn">Бу файл компьютерингизда очилган. Тингловчилар телефонда очиши учун уни интернетга жойланг ва ўша ҳаволадан фойдаланинг (ўйин кодлари барибир ишлайди).</div>
       <h3>Созламалар</h3>
       <div class="settings">
         <label>Саволлар сони <select id="setCount"></select></label>
@@ -243,6 +259,7 @@ input,select{font:inherit}
   </div>
   <div class="q-foot">
     <button class="btn" id="revealBtn">Жавобни кўрсатиш</button>
+    <button class="btn hide" id="rankBtn">🏅 Рейтинг</button>
     <button class="btn primary hide" id="nextBtn">Кейинги савол ▶</button>
   </div>
 </section>
@@ -260,6 +277,13 @@ input,select{font:inherit}
   </div>
 </section>
 
+<div id="rankModal" class="hide">
+  <div class="rk-card">
+    <h2>🏅 Рейтинг</h2>
+    <div class="rk-grid" id="rkGrid"></div>
+    <div class="rk-foot"><button class="btn ghost" id="rkBack">Жавобни кўриш</button><button class="btn primary" id="rkNext">Кейинги савол ▶</button></div>
+  </div>
+</div>
 <div id="authorModal" class="hide">
   <div class="am-card">
     <button class="am-close" type="button" id="amClose">×</button>
@@ -2813,14 +2837,14 @@ function host(){
       txt($('cnt'+g), ids.length + ' нафар');
     });
     $('startBtn').disabled = Object.keys(G.players).length === 0;
-    txt($('startBtn'), Object.keys(G.players).length ? '▶ Ўйинни бошлаш' : 'Ўқувчилар кутилмоқда…');
+    txt($('startBtn'), Object.keys(G.players).length ? '▶ Ўйинни бошлаш' : 'Тингловчилар кутилмоқда…');
   }
 
   /* messages from students */
   function onMsg(t, o){
     var g = t.indexOf('/'+G.codes[0]+'/') > 0 ? 0 : t.indexOf('/'+G.codes[1]+'/') > 0 ? 1 : -1;
     if(g < 0 || typeof o.pid !== 'string' || o.pid.length > 16) return;
-    var name = String(o.n || 'Ўқувчи').slice(0,24);
+    var name = String(o.n || 'Тингловчи').slice(0,24);
     var kind = t.slice(t.lastIndexOf('/')+1);
     var p = G.players[o.pid];
     if(!p){ p = G.players[o.pid] = {n:name, g:g, score:0}; }
@@ -2872,6 +2896,7 @@ function host(){
     G.qi = 0; ask();
   };
   function ask(){
+    hideRank();
     G.ph = 'q'; G.qid = rand(6); G.ans = {}; G.round = null;
     G.deadline = Date.now() + G.settings.time*1000;
     save(); pubAll(); renderQ();
@@ -2891,11 +2916,38 @@ function host(){
     G.sc[0] += avg[0]; G.sc[1] += avg[1];
     G.round = {res:res, avg:avg, right:right, cnt:cnt, dist:dist};
     G.ph = 'reveal'; save(); pubAll(); renderQ();
+    clearTimeout(rankT); rankT = setTimeout(showRank, 2500);
   }
+  var rankT = null;
+  function hideRank(){ clearTimeout(rankT); $('rankModal').classList.add('hide'); }
+  function showRank(){
+    if(G.ph !== 'reveal') return;
+    var grid = $('rkGrid'); grid.textContent = '';
+    [0,1].forEach(function(g){
+      var col = mk('div','rk-col'); col.style.setProperty('--gc', g ? 'var(--g1)' : 'var(--g0)');
+      var h = mk('h3'); h.appendChild(mk('span', null, G.names[g])); h.appendChild(mk('b', null, Math.round(G.sc[g]) + ' балл')); col.appendChild(h);
+      var ol = mk('ol');
+      roster(g).sort(function(x,y){ return G.players[y].score - G.players[x].score; }).forEach(function(id, i){
+        var r = G.round && G.round.res[id];
+        var li = mk('li');
+        li.appendChild(mk('span','m', i===0 ? '🥇' : i===1 ? '🥈' : i===2 ? '🥉' : (i+1)+'.'));
+        li.appendChild(mk('span','nm', G.players[id].n));
+        li.appendChild(mk('span','d', !r || r.ok < 0 ? '⌛' : r.ok ? '+' + r.pts : '✗'));
+        li.appendChild(mk('span','sc', String(G.players[id].score)));
+        ol.appendChild(li);
+      });
+      col.appendChild(ol); grid.appendChild(col);
+    });
+    txt($('rkNext'), G.qi + 1 < G.order.length ? 'Кейинги савол ▶' : 'Натижалар 🏆');
+    $('rankModal').classList.remove('hide');
+  }
+  $('rkBack').onclick = hideRank;
+  $('rkNext').onclick = function(){ hideRank(); $('nextBtn').click(); };
+  $('rankBtn').onclick = showRank;
   $('revealBtn').onclick = reveal;
   $('nextBtn').onclick = function(){ if(G.qi + 1 < G.order.length){ G.qi++; ask(); } else finish(); };
   $('endBtn').onclick = function(){ if(G.ph === 'q') reveal(); finish(); };
-  function finish(){ G.ph = 'end'; save(); pubAll(); renderEnd(); }
+  function finish(){ hideRank(); G.ph = 'end'; save(); pubAll(); renderEnd(); }
   $('backLobby').onclick = function(){ G.ph = 'lobby'; G.order = []; G.qi = 0; G.sc=[0,0]; G.round=null; Object.keys(G.players).forEach(function(id){ G.players[id].score = 0; }); save(); pubAll(); bindSettings(); renderLobby(); show('hLobby'); };
   $('newGame').onclick = function(){ clearRetained(); G = fresh(G); subAll(); save(); bindSettings(); renderLobby(); pubAll(); show('hLobby'); };
   document.addEventListener('keydown', function(e){
@@ -2935,6 +2987,7 @@ function host(){
       box.appendChild(d);
     });
     $('revealBtn').classList.toggle('hide', rev);
+    $('rankBtn').classList.toggle('hide', !rev);
     $('nextBtn').classList.toggle('hide', !rev);
     txt($('nextBtn'), G.qi + 1 < G.order.length ? 'Кейинги савол ▶' : 'Натижалар 🏆');
     $('hTimer').classList.toggle('hide', rev);
