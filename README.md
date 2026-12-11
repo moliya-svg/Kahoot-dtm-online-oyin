@@ -11,9 +11,12 @@ Kahoot услубидаги икки гуруҳли интерактив ўйи�
 
 IMV MEH XAQ (mehnatga haq to‘lash, 40 savol): https://is.gd/imv_meh_xaq
 
+ДМТ БТМ (ДМТТда қўшимча пуллик хизматлар, 3123-сон низом, 30 савол): https://is.gd/dmt_btm
+
 ## Ўқитувчи (доска) ҳаволалари
 
 - IMV MEH XAQ: https://is.gd/imv_meh_xaq#ustoz
 - ДТМ Инвентар: https://is.gd/dtm_inventar#ustoz
+- ДМТ БТМ: https://is.gd/dmt_btm#ustoz
 
 Тингловчилар ҳаволани `#ustoz`сиз очади.
