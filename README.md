@@ -11,7 +11,7 @@ Kahoot услубидаги икки гуруҳли интерактив ўйи�
 
 IMV MEH XAQ (mehnatga haq to‘lash, 40 savol): https://is.gd/imv_meh_xaq
 
-ДМТ БТМ (ДМТТда қўшимча пуллик хизматлар, 3123-сон низом, 30 савол): https://is.gd/dmt_btm
+ДМТ БТМ (ДМТТда қўшимча пуллик хизматлар, 3123-сон низом, 30 савол): https://is.gd/dmtbtm
 
 Sabr do‘koni («Sabr do‘koni» ҳикоялари бўйича викторина, 19 савол): https://is.gd/sabr_dokoni
 
@@ -19,7 +19,7 @@ Sabr do‘koni («Sabr do‘koni» ҳикоялари бўйича виктор�
 
 - IMV MEH XAQ: https://is.gd/imv_meh_xaq#ustoz
 - ДТМ Инвентар: https://is.gd/dtm_inventar#ustoz
-- ДМТ БТМ: https://is.gd/dmt_btm#ustoz
+- ДМТ БТМ: https://is.gd/dmtbtm#ustoz
 - Sabr do‘koni: https://is.gd/sabr_dokoni#ustoz
 
 Тингловчилар ҳаволани `#ustoz`сиз очади.
